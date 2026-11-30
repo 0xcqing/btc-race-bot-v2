@@ -1,3 +1,5 @@
+// Strategy: 2% drawdown entry from the 240-bar high, 1.2% trailing exit,
+// 1.5% hard stop, 4h time stop, max four entries, long only.
 import { runBars, type OrderInput, type SellInput } from './vendor/makefun-bars.ts';
 
 interface SymbolState {
@@ -8,6 +10,8 @@ interface SymbolState {
   trades: number;
   barsHeld: number;
 }
+
+const SLIPPAGE_BPS = 150;
 
 const symbolStates = new Map<string, SymbolState>();
 
